@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-dark-bg text-gray-100 font-sans antialiased;
+    min-height: 100vh;
+  }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { @apply bg-dark-surface; }
+  ::-webkit-scrollbar-thumb { @apply bg-dark-border rounded-full; }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-brand-500; }
+}
+
+@layer components {
+  .card {
+    @apply bg-dark-card border border-dark-border rounded-xl shadow-card;
+  }
+  .btn-primary {
+    @apply bg-brand-500 hover:bg-brand-600 text-white font-medium px-4 py-2
+           rounded-lg transition-all duration-200 active:scale-95 shadow-glow-sm
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-secondary {
+    @apply bg-dark-hover hover:bg-dark-border text-gray-300 font-medium px-4 py-2
+           rounded-lg border border-dark-border transition-all duration-200 active:scale-95;
+  }
+  .btn-ghost {
+    @apply text-gray-400 hover:text-gray-100 hover:bg-dark-hover px-3 py-1.5
+           rounded-lg transition-all duration-200;
+  }
+  .input {
+    @apply w-full bg-dark-surface border border-dark-border rounded-lg px-4 py-2.5
+           text-gray-100 placeholder-gray-500 focus:outline-none focus:border-brand-500
+           focus:ring-1 focus:ring-brand-500 transition-all duration-200;
+  }
+  .badge-urgent {
+    @apply bg-red-500/20 text-red-400 border border-red-500/30 text-xs font-semibold
+           px-2.5 py-0.5 rounded-full;
+  }
+  .badge-important {
+    @apply bg-amber-500/20 text-amber-400 border border-amber-500/30 text-xs font-semibold
+           px-2.5 py-0.5 rounded-full;
+  }
+  .badge-informational {
+    @apply bg-blue-500/20 text-blue-400 border border-blue-500/30 text-xs font-semibold
+           px-2.5 py-0.5 rounded-full;
+  }
+  .shimmer-line {
+    background: linear-gradient(90deg, #161830 25%, #1e2040 50%, #161830 75%);
+    background-size: 500px 100%;
+    @apply animate-shimmer rounded;
+  }
+  .nav-item {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-400
+           hover:text-gray-100 hover:bg-dark-hover cursor-pointer transition-all duration-200
+           text-sm font-medium;
+  }
+  .nav-item.active {
+    @apply bg-brand-500/15 text-brand-400 border border-brand-500/20;
+  }
+}
